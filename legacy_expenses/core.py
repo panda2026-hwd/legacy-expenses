@@ -13,7 +13,7 @@ def calculate_total(source: TextIO) -> Decimal:
         if row["type"] == "expense":
             total += amount
         elif row["type"] == "refund":
-            total += amount  # Exercise defect: refunds should reduce the total.
+            total -= amount
         else:
             raise ValueError(f"Unsupported transaction type: {row['type']}")
     return total

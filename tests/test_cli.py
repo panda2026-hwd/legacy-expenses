@@ -16,7 +16,7 @@ class CliTests(unittest.TestCase):
             capture_output=True,
             text=True,
         )
-        self.assertEqual(result.stdout, "Total: 120.00\n")
+        self.assertEqual(result.stdout, "Total: 80.00\n")
 
 
 if __name__ == "__main__":

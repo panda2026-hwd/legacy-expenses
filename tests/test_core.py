@@ -14,6 +14,10 @@ class CalculateTotalTests(unittest.TestCase):
         source = io.StringIO("description,amount,type\nHotel,100.00,expense\nRefund,20.00,refund\n")
         self.assertEqual(calculate_total(source), Decimal("80.00"))
 
+    def test_refund_without_expenses_produces_negative_total(self):
+        source = io.StringIO("description,amount,type\nRefund,20.00,refund\n")
+        self.assertEqual(calculate_total(source), Decimal("-20.00"))
+
     def test_unknown_type_is_rejected(self):
         source = io.StringIO("description,amount,type\nOther,1.00,charge\n")
         with self.assertRaises(ValueError):
